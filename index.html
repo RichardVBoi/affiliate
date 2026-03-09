@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make Real Money — Opportunity Explained Simply</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b14;
+  --bg2: #0d1220;
+  --bg3: #111827;
+  --card: #0f1523;
+  --neon: #00f5a0;
+  --neon2: #00d9f5;
+  --neon3: #f500a0;
+  --yellow: #ffd60a;
+  --orange: #ff6b35;
+  --purple: #b06ef3;
+  --text: #f0f4ff;
+  --text2: #8892a4;
+  --border: rgba(0,245,160,0.15);
+  --glow: rgba(0,245,160,0.25);
+}
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ===== CANVAS PARTICLES ===== */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== SCANLINES ===== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,160,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,160,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,245,160,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,100% { opacity: 0.6; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); }
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,214,10,0.1);
+  border: 1px solid rgba(255,214,10,0.4);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 28px;
+  animation: fadeDown 0.8s ease both;
+  position: relative;
+  z-index: 1;
+}
+
+.level-badge::before {
+  content: '🎮';
+  font-size: 1rem;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hero-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero-title .line1 { color: var(--text); }
+
+.hero-title .line2 {
+  color: var(--neon);
+  text-shadow: 0 0 40px rgba(0,245,160,0.5), 0 0 80px rgba(0,245,160,0.2);
+  display: block;
+}
+
+.hero-sub {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-sub strong { color: var(--neon); }
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+/* ===== BUTTONS ===== */
+.btn-neon {
+  background: var(--neon);
+  color: #000;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,245,160,0.4);
+}
+
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-neon:hover::after { opacity: 1; }
+.btn-neon:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 50px rgba(0,245,160,0.6), 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 15px 32px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s;
+}
+
+.btn-outline:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+  background: rgba(0,245,160,0.06);
+  transform: translateY(-3px);
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 25px rgba(37,211,102,0.35);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 0 45px rgba(37,211,102,0.5);
+}
+
+.btn-tiktok {
+  background: linear-gradient(135deg, #ff0050, #00f2ea);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 0 25px rgba(255,0,80,0.25);
+}
+
+.btn-tiktok:hover { transform: translateY(-3px) scale(1.03); }
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: bounce 2s ease-in-out infinite;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+.scroll-hint span { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text2); }
+.scroll-arrow { font-size: 1.2rem; }
+
+/* ===== LIVE COUNTER ===== */
+.live-strip {
+  background: rgba(0,245,160,0.05);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.live-stat {
+  text-align: center;
+}
+
+.live-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neon);
+  display: block;
+  text-shadow: 0 0 20px rgba(0,245,160,0.4);
+  line-height: 1;
+}
+
+.live-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+/* ===== SECTION ===== */
+section {
+  padding: 80px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,245,160,0.08);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--neon);
+}
+
+.section-sub {
+  color: var(--text2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+
+/* ===== ANALOGY CARD (the store analogy) ===== */
+.analogy-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.analogy-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon));
+}
+
+.analogy-box:hover { border-color: rgba(0,245,160,0.3); }
+
+.analogy-emoji { font-size: 3rem; margin-bottom: 16px; display: block; }
+
+.analogy-box h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.analogy-box p {
+  color: var(--text2);
+  line-height: 1.8;
+  font-size: 0.98rem;
+}
+
+.analogy-box p strong { color: var(--neon); }
+.analogy-box p .highlight { color: var(--yellow); font-weight: 700; }
+
+/* ===== 7 WAYS CARDS ===== */
+.ways-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.way-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px;
+  padding: 28px 28px 28px 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: start;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.way-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(0,245,160,0.25);
+  background: #141d30;
+}
+
+.way-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--neon);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s;
+}
+
+.way-card:hover::after { transform: scaleY(1); }
+
+.way-num-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.way-num {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0,245,160,0.15), rgba(0,217,245,0.08));
+  border: 1px solid rgba(0,245,160,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--neon);
+}
+
+.way-emoji { font-size: 1.5rem; }
+
+.way-content {}
+
+.way-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+
+.tag-weekly { background: rgba(0,245,160,0.12); color: var(--neon); }
+.tag-monthly { background: rgba(0,217,245,0.12); color: var(--neon2); }
+.tag-ongoing { background: rgba(176,110,243,0.12); color: var(--purple); }
+.tag-bonus { background: rgba(255,214,10,0.12); color: var(--yellow); }
+.tag-elite { background: rgba(245,0,160,0.12); color: var(--neon3); }
+
+.way-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.way-desc {
+  color: var(--text2);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.way-desc strong { color: var(--text); }
+.way-desc .money { color: var(--neon); font-weight: 800; font-size: 1rem; }
+.way-desc .example {
+  display: block;
+  margin-top: 10px;
+  background: rgba(0,245,160,0.05);
+  border: 1px solid rgba(0,245,160,0.1);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.way-desc .example::before { content: '💡 '; }
+
+/* ===== CALCULATOR ===== */
+.calc-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.calc-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.calc-header {
+  padding: 28px 32px 24px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(0,245,160,0.05), transparent);
+}
+
+.calc-header h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.calc-header p { color: var(--text2); font-size: 0.88rem; }
+
+.calc-body { padding: 28px 32px; }
+
+.calc-row {
+  margin-bottom: 24px;
+}
+
+.calc-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: var(--text2);
+}
+
+.calc-row label span {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: var(--neon);
+}
+
+.calc-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+.calc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--neon);
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0,245,160,0.5);
+  border: 3px solid var(--bg);
+  transition: transform 0.2s;
+}
+
+.calc-range::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+.calc-results {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.calc-result-item { text-align: center; }
+
+.calc-result-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neon);
+  display: block;
+  text-shadow: 0 0 20px rgba(0,245,160,0.4);
+}
+
+.calc-result-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text2);
+  margin-top: 4px;
+}
+
+/* ===== GAME LEVELS ===== */
+.levels-section {}
+
+.levels-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.level-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 4px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.level-card:hover {
+  border-color: rgba(0,245,160,0.2);
+  background: var(--bg3);
+  transform: translateX(4px);
+}
+
+.level-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  width: 56px;
+  text-align: center;
+}
+
+.level-info { flex: 1; }
+
+.level-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.level-desc {
+  font-size: 0.82rem;
+  color: var(--text2);
+}
+
+.level-earn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-align: right;
+  white-space: nowrap;
+  text-shadow: 0 0 15px rgba(0,245,160,0.3);
+}
+
+.level-card.locked {
+  opacity: 0.4;
+  filter: grayscale(0.5);
+}
+
+.level-card.locked .level-earn { color: var(--text3); }
+
+/* ===== CTA SECTION ===== */
+.cta-section {
+  background: var(--bg);
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cta-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,245,160,0.1) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cta-inner {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cta-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.cta-title em {
+  font-style: normal;
+  color: var(--neon);
+  text-shadow: 0 0 40px rgba(0,245,160,0.5);
+}
+
+.cta-sub {
+  color: var(--text2);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto 48px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.cta-note {
+  font-size: 0.78rem;
+  color: var(--text2);
+}
+
+.cta-note strong { color: var(--neon); }
+
+/* ===== CONTACT SECTION ===== */
+.contact-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 80px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 700px;
+  margin: 40px auto 0;
+}
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(0,245,160,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,245,160,0.1);
+}
+
+.contact-card.whatsapp { border-color: rgba(37,211,102,0.2); }
+.contact-card.whatsapp:hover { border-color: #25d366; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(37,211,102,0.2); }
+.contact-card.tiktok { border-color: rgba(255,0,80,0.2); }
+.contact-card.tiktok:hover { border-color: #ff0050; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(255,0,80,0.2); }
+.contact-card.facebook { border-color: rgba(24,119,242,0.2); }
+.contact-card.facebook:hover { border-color: #1877f2; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(24,119,242,0.2); }
+.contact-card.email { border-color: rgba(99,102,241,0.2); }
+.contact-card.email:hover { border-color: #6366f1; box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(99,102,241,0.2); }
+
+.contact-icon { font-size: 2.5rem; }
+
+.contact-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.contact-handle {
+  font-size: 0.82rem;
+  color: var(--text2);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #040608;
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  color: var(--text2);
+  font-size: 0.8rem;
+}
+
+footer a { color: var(--neon); text-decoration: none; }
+
+/* ===== FLOATING JOIN BTN ===== */
+.float-join {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.float-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--neon);
+  color: #000;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 13px 22px;
+  border-radius: 100px;
+  text-decoration: none;
+  box-shadow: 0 0 30px rgba(0,245,160,0.5), 0 4px 20px rgba(0,0,0,0.4);
+  animation: floatIn 0.5s 1.5s ease both, floatBob 3s 2s ease-in-out infinite;
+  transition: all 0.2s;
+}
+
+.float-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 50px rgba(0,245,160,0.7), 0 8px 30px rgba(0,0,0,0.5);
+}
+
+.float-btn.wa {
+  background: #25d366;
+  box-shadow: 0 0 25px rgba(37,211,102,0.4), 0 4px 20px rgba(0,0,0,0.4);
+  font-size: 0.88rem;
+  padding: 11px 18px;
+}
+
+.float-btn.wa:hover { box-shadow: 0 0 40px rgba(37,211,102,0.6); }
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(40px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatBob {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  .live-strip { gap: 32px; padding: 16px 20px; }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .calc-results { grid-template-columns: 1fr 1fr; }
+  .hero-buttons { gap: 10px; }
+  .way-card { grid-template-columns: 1fr; gap: 12px; }
+  .way-num-wrap { flex-direction: row; }
+  .float-join { bottom: 16px; right: 16px; }
+  .float-btn { font-size: 0.88rem; padding: 11px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-join">
+  <a href=https://www.livegoodtour.com/RichardVaalotu" target="_blank" class="float-btn">
+    🚀 Join Now — $49.95
+  </a>
+  <a href="https://wa.me/6857892282" target="_blank" class="float-btn wa">
+    💬 WhatsApp Richard
+  </a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="level-badge">New Player — Start Here</div>
+
+  <h1 class="hero-title">
+    <span class="line1">What if your phone</span>
+    <em class="line2">made you money? 💸</em>
+  </h1>
+
+  <p class="hero-sub">
+    No, seriously. This is <strong>not a scam</strong> — it's a real company that pays you real cash for sharing products people already buy every day. Let me explain it like a video game.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#how-it-works" class="btn-neon">🎮 Show Me How</a>
+    <a href="#join" class="btn-outline">💰 How Much Can I Make?</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to play</span>
+    <div class="scroll-arrow">↓</div>
+  </div>
+</section>
+
+<!-- ===== LIVE STATS ===== -->
+<div class="live-strip">
+  <div class="live-stat">
+    <span class="live-num" id="counter1">0</span>
+    <div class="live-label">Countries Available</div>
+  </div>
+  <div class="live-stat">
+    <span class="live-num">$9.95</span>
+    <div class="live-label">Monthly Membership</div>
+  </div>
+  <div class="live-stat">
+    <span class="live-num" id="counter2">0</span>
+    <div class="live-label">Products to Promote</div>
+  </div>
+  <div class="live-stat">
+    <span class="live-num">$25</span>
+    <div class="live-label">Per Referral Earned</div>
+  </div>
+  <div class="live-stat">
+    <span class="live-num" id="counter3">0</span>
+    <div class="live-label">Ways to Earn</div>
+  </div>
+</div>
+
+<!-- ===== THE BASIC IDEA ===== -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">✦ The Simple Version</div>
+      <h2 class="section-title">First — the <em>basic idea</em> 🧠</h2>
+      <p class="section-sub">Before the money part, you need to understand what the opportunity actually is. It's simple.</p>
+    </div>
+
+    <div class="analogy-box reveal">
+      <span class="analogy-emoji">🏪</span>
+      <h3>The Expensive Store Problem</h3>
+      <p>You know how vitamins and supplements at a pharmacy can cost <span class="highlight">$50, $80, even $100+</span> a bottle? That's because there are like 10 middlemen all taking a cut before the product reaches you.</p>
+      <br>
+      <p>LiveGood said <strong>"forget that"</strong> — and sells the exact same quality (actually better) products <strong>directly</strong> to people at member pricing. We're talking stuff that costs $50 elsewhere going for <span class="highlight">$9–$15 as a member.</span></p>
+      <br>
+      <p>Then they said — <strong>"Hey, if YOU help spread the word... we'll pay you."</strong> That's it. That's the whole thing.</p>
+    </div>
+
+    <div class="analogy-box reveal">
+      <span class="analogy-emoji">🎮</span>
+      <h3>Think of it Like a Game</h3>
+      <p>You start at <span class="highlight">Level 1</span> — earning small, quick cash every time someone joins through your link.</p>
+      <br>
+      <p>As you level up, you unlock bigger and bigger income streams that <strong>keep paying you every month</strong> — even while you're sleeping, at school, or playing actual video games.</p>
+      <br>
+      <p>The goal: <strong>reach Diamond rank</strong> and earn a slice of the entire company's monthly revenue. That's the final boss level. 👑</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 WAYS ===== -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">💰 The Money Part</div>
+      <h2 class="section-title">7 ways you <em>get paid</em></h2>
+      <p class="section-sub">All 7 run at the same time. The more you grow — the more streams kick in.</p>
+    </div>
+
+    <div class="ways-grid">
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">1</div>
+          <div class="way-emoji">💵</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-weekly">⚡ Paid Weekly</div>
+          <div class="way-title">Fast Cash — Every Time Someone Joins</div>
+          <div class="way-desc">
+            You share your link. Someone clicks it and joins as a member + affiliate. <span class="money">You get $25 NEXT WEEK.</span> No waiting months. Next. Week.
+            <span class="example">Tell 4 friends this week = <strong>$100 in your pocket by Friday.</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">2</div>
+          <div class="way-emoji">🎂</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-monthly">🌙 Paid Monthly</div>
+          <div class="way-title">The Birthday Cake — Passive Income Forever</div>
+          <div class="way-desc">
+            Imagine a birthday cake with <strong>15 layers</strong>. You sit at the top. Every person who joins LiveGood after you gets placed on a layer below you — <strong>automatically.</strong> Every month they pay their $9.95 membership, you get a cut. You do the work once. They pay you every month.
+            <span class="example">100 people in your layers × $9.95 = you earn a slice of that <strong>every single month</strong> — while you sleep.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">3</div>
+          <div class="way-emoji">🪞</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-monthly">🌙 Paid Monthly</div>
+          <div class="way-title">The Mirror Bonus — Earn From Your Friends' Earnings</div>
+          <div class="way-desc">
+            You introduce your friend. Your friend works hard and makes <strong>$3,000/month.</strong> LiveGood pays you <span class="money">50% of what your friend earns</span> — just because you brought them in.
+            <span class="example">10 friends each earning $3,000 = <strong>you earn $15,000/month</strong> from their work. Not yours. Theirs.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">4</div>
+          <div class="way-emoji">🛒</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-ongoing">♾️ Ongoing</div>
+          <div class="way-title">Shop Commission — Every Single Purchase</div>
+          <div class="way-desc">
+            Some people don't want to be members — they just buy products at full retail price. <strong>Every time they buy, you earn half the price difference.</strong> And every time they come back — you get paid again. Forever.
+            <span class="example">They buy a $24 product (member price $16). Difference = $8. <strong>You get $4.</strong> Every order. Every time.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">5</div>
+          <div class="way-emoji">🎁</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-weekly">⚡ Paid Weekly</div>
+          <div class="way-title">First Order Bonus — Welcome Gift from LiveGood to You</div>
+          <div class="way-desc">
+            The very first time one of your members buys a product, <strong>you get 10% of that order</strong> as a bonus. Think of it like LiveGood saying thanks for bringing in a real buyer.
+            <span class="example">Your member orders $100 worth of products. <strong>You get $10 extra</strong> on top of everything else.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">6</div>
+          <div class="way-emoji">🎤</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-bonus">⭐ Influencer Bonus</div>
+          <div class="way-title">Creator Bonus — The Bigger You Go, The More You Earn</div>
+          <div class="way-desc">
+            Got a TikTok? Instagram? YouTube? If you drive serious sales through your platform, LiveGood stacks <strong>extra bonuses on top</strong> of your regular commissions — up to double what you'd normally earn.
+            <span class="example">$50,000/month in retail sales through your link = <strong>you earn 100% of the price difference</strong> on every product.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="way-card reveal">
+        <div class="way-num-wrap">
+          <div class="way-num">7</div>
+          <div class="way-emoji">👑</div>
+        </div>
+        <div class="way-content">
+          <div class="way-tag tag-elite">👑 Elite Level</div>
+          <div class="way-title">Diamond Pool — Share the Whole Company's Money</div>
+          <div class="way-desc">
+            This is the final boss reward. Once you hit Diamond rank, you get a piece of <strong>2% of ALL money LiveGood makes globally — every month.</strong>
+            <span class="example">LiveGood makes $20 million in a month. 2% = $400,000 split between all Diamond members. <strong>That's real generational money.</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALCULATOR ===== -->
+<section class="calc-section" id="join">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; margin-bottom:40px;">
+      <div class="section-tag" style="justify-content:center;">🧮 Play With the Numbers</div>
+      <h2 class="section-title" style="text-align:center;">What could <em>you</em> earn?</h2>
+      <p style="color:var(--text2);max-width:500px;margin:0 auto;line-height:1.7;">Move the sliders and watch what happens. These are conservative estimates — real earnings can be higher.</p>
+    </div>
+
+    <div class="calc-box reveal">
+      <div class="calc-header">
+        <h3>🎮 Your Income Calculator</h3>
+        <p>Drag the sliders to see your potential monthly income</p>
+      </div>
+      <div class="calc-body">
+        <div class="calc-row">
+          <label>
+            People you personally refer per month
+            <span id="val1">5</span>
+          </label>
+          <input type="range" class="calc-range" id="r1" min="1" max="30" value="5" oninput="calcEarnings()">
+        </div>
+        <div class="calc-row">
+          <label>
+            Members in your whole matrix (builds over time)
+            <span id="val2">50</span>
+          </label>
+          <input type="range" class="calc-range" id="r2" min="10" max="500" value="50" oninput="calcEarnings()">
+        </div>
+        <div class="calc-row">
+          <label>
+            Average monthly matrix earnings of people you enrolled
+            <span id="val3">$500</span>
+          </label>
+          <input type="range" class="calc-range" id="r3" min="100" max="5000" value="500" step="50" oninput="calcEarnings()">
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-result-item">
+            <span class="calc-result-num" id="res1">$125</span>
+            <div class="calc-result-label">Weekly Fast Start</div>
+          </div>
+          <div class="calc-result-item">
+            <span class="calc-result-num" id="res2">$124</span>
+            <div class="calc-result-label">Monthly Matrix</div>
+          </div>
+          <div class="calc-result-item">
+            <span class="calc-result-num" id="res3">$2,500</span>
+            <div class="calc-result-label">Matching Bonuses</div>
+          </div>
+          <div class="calc-result-item">
+            <span class="calc-result-num" id="res4">$2,749</span>
+            <div class="calc-result-label" style="color:var(--neon);font-weight:800;">EST. MONTHLY TOTAL</div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:0.72rem;color:var(--text3);margin-top:16px;">*Estimates only. Actual results vary. Based on a simplified model — real compensation is more complex.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEVEL UP ===== -->
+<section class="levels-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">🎮 Rank System</div>
+      <h2 class="section-title">Level up your <em>income</em></h2>
+      <p class="section-sub">Just like a game — the higher your rank, the more income streams unlock. Here's what each level earns in matrix commissions alone.</p>
+    </div>
+
+    <div class="levels-track">
+      <div class="level-card reveal">
+        <div class="level-icon">🔰</div>
+        <div class="level-info">
+          <div class="level-name">Unranked — Starting Out</div>
+          <div class="level-desc">You just joined. 12 matrix levels unlocked. Quick start cash flowing in weekly.</div>
+        </div>
+        <div class="level-earn">$2,047/mo</div>
+      </div>
+
+      <div class="level-card reveal">
+        <div class="level-icon">🥉</div>
+        <div class="level-info">
+          <div class="level-name">Bronze — Getting Serious</div>
+          <div class="level-desc">You've referred a handful of people and they're active. Level 13 unlocked.</div>
+        </div>
+        <div class="level-earn">$4,095/mo</div>
+      </div>
+
+      <div class="level-card reveal">
+        <div class="level-icon">🥈</div>
+        <div class="level-info">
+          <div class="level-name">Silver — Building Momentum</div>
+          <div class="level-desc">Your team is growing. Matching bonuses from 2 enrollment generations kicking in.</div>
+        </div>
+        <div class="level-earn">$4,095/mo</div>
+      </div>
+
+      <div class="level-card reveal">
+        <div class="level-icon">🥇</div>
+        <div class="level-info">
+          <div class="level-name">Gold — Serious Money</div>
+          <div class="level-desc">Level 14 unlocked. 3 generations of matching bonuses. This is where it gets real.</div>
+        </div>
+        <div class="level-earn">$8,191/mo</div>
+      </div>
+
+      <div class="level-card reveal">
+        <div class="level-icon">💠</div>
+        <div class="level-info">
+          <div class="level-name">Platinum — Full-Time Income</div>
+          <div class="level-desc">4 generations of matching bonuses. Most people at this rank quit their day job.</div>
+        </div>
+        <div class="level-earn">$8,191/mo</div>
+      </div>
+
+      <div class="level-card reveal" style="border-color:rgba(0,245,160,0.25);background:rgba(0,245,160,0.03);">
+        <div class="level-icon">💎</div>
+        <div class="level-info">
+          <div class="level-name">Diamond — Final Boss 👑</div>
+          <div class="level-desc">All 15 matrix levels + 5 matching generations + 2% of ALL company revenue monthly.</div>
+        </div>
+        <div class="level-earn" style="font-size:1.6rem;">$16,383+/mo</div>
+      </div>
+    </div>
+
+    <div class="analogy-box reveal" style="margin-top:24px;background:rgba(0,245,160,0.04);border-color:rgba(0,245,160,0.2);">
+      <span class="analogy-emoji">💡</span>
+      <h3>The YouTuber Comparison</h3>
+      <p>You know how YouTubers earn money from videos they posted <strong>3 years ago?</strong> Old videos keep getting views and keep paying them — while they sleep, eat, hang out with friends.</p>
+      <br>
+      <p>LiveGood works the same way. You introduce someone once — and they can <strong>keep paying you every month for years.</strong> That's the whole secret. Do the work once. Get paid forever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAIN CTA ===== -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="reveal">
+      <div class="section-tag" style="justify-content:center;">🚀 Ready Player One?</div>
+      <h2 class="cta-title">
+        Your move.<br>
+        <em>Start earning.</em>
+      </h2>
+      <p class="cta-sub">
+        It costs less than a month of Netflix to get started. One referral pays your membership back. Two referrals puts profit in your pocket. The rest is just growth.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://www.livegoodtour.com/RichardVaalotu" target="_blank" class="btn-neon" style="font-size:1.15rem;padding:18px 40px;">
+          🚀 Join LiveGood Now
+        </a>
+        <a href="https://www.shoplivegood.com/RichardVaalotu" target="_blank" class="btn-outline" style="font-size:1.05rem;">
+          🛒 Browse Products
+        </a>
+      </div>
+      <p class="cta-note">
+        Total cost to start: <strong>$49.95 one-time + $9.95/month</strong> membership. 60-day money back guarantee. ✅
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="contact-section">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag" style="justify-content:center;">💬 Talk to Me Directly</div>
+      <h2 class="section-title" style="text-align:center;">Got questions? <em>Hit me up.</em></h2>
+      <p style="color:var(--text2);max-width:460px;margin:0 auto;line-height:1.7;">I'm Richard — a real person, not a bot. If you're not sure if this is for you, just message me. I'll tell you honestly.</p>
+    </div>
+
+    <div class="contact-grid reveal">
+      <a href="https://wa.me/6857892282" target="_blank" class="contact-card whatsapp">
+        <div class="contact-icon">💬</div>
+        <div class="contact-name">WhatsApp</div>
+        <div class="contact-handle">+685 7892282</div>
+      </a>
+      <a href="https://www.tiktok.com/@richardvaalotu" target="_blank" class="contact-card tiktok">
+        <div class="contact-icon">🎵</div>
+        <div class="contact-name">TikTok</div>
+        <div class="contact-handle">@richardvaalotu</div>
+      </a>
+      <a href="https://www.facebook.com/richard.vaalotu.2025" target="_blank" class="contact-card facebook">
+        <div class="contact-icon">👤</div>
+        <div class="contact-name">Facebook</div>
+        <div class="contact-handle">richard.vaalotu.2025</div>
+      </a>
+      <a href="mailto:richard@hamotechsolutions.com" class="contact-card email">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-name">Email</div>
+        <div class="contact-handle">richardvaalotu14@gmail.com</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with 💚 by Richard Vaalotu — Independent reachforthestarsandearn Affiliate | Team Samoa 🌴</p>
+  <p style="margin-top:8px;font-size:0.72rem;opacity:0.6;">*Income results vary. This is not a guarantee of earnings. See LiveGood's official income disclosure statement at <a href="https://www.livegood.com" target="_blank">livegood.com</a></p>
+</footer>
+
+<script>
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize', resize);
+
+function createParticle() {
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.5 + 0.3,
+    alpha: Math.random() * 0.4 + 0.1,
+    color: Math.random() > 0.6 ? '#00f5a0' : Math.random() > 0.5 ? '#00d9f5' : '#ffffff'
+  };
+}
+
+for (let i = 0; i < 80; i++) particles.push(createParticle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ===== COUNTERS =====
+function animateCounter(el, target, suffix, duration) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start) + (suffix || '');
+  }, 16);
+}
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(document.getElementById('counter1'), 100, '+', 1500);
+      animateCounter(document.getElementById('counter2'), 60, '+', 1200);
+      animateCounter(document.getElementById('counter3'), 7, '', 800);
+      obs.disconnect();
+    }
+  });
+});
+obs.observe(document.querySelector('.live-strip'));
+
+// ===== SCROLL REVEAL =====
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 0);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = '0s';
+  revealObs.observe(el);
+});
+
+// Stagger siblings
+document.querySelectorAll('.ways-grid, .levels-track, .contact-grid').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    if (child.classList.contains('reveal')) {
+      child.style.transitionDelay = (i * 0.08) + 's';
+    }
+  });
+});
+
+// ===== CALCULATOR =====
+function calcEarnings() {
+  const refs = parseInt(document.getElementById('r1').value);
+  const matrixMembers = parseInt(document.getElementById('r2').value);
+  const avgTeamEarn = parseInt(document.getElementById('r3').value);
+
+  document.getElementById('val1').textContent = refs;
+  document.getElementById('val2').textContent = matrixMembers;
+  document.getElementById('val3').textContent = '$' + avgTeamEarn.toLocaleString();
+
+  // Fast Start: $25 per referral per week × 4 weeks
+  const fastStart = refs * 25;
+
+  // Matrix: members × $9.95 × 2.5% × 12 levels simplified
+  const matrixMonthly = Math.floor(matrixMembers * 9.95 * 0.025 * 10);
+
+  // Matching: 50% of team earnings × refs
+  const matching = Math.floor(refs * avgTeamEarn * 0.5);
+
+  const total = fastStart + matrixMonthly + matching;
+
+  animNum('res1', fastStart, '$');
+  animNum('res2', matrixMonthly, '$');
+  animNum('res3', matching, '$');
+  animNum('res4', total, '$');
+}
+
+function animNum(id, val, prefix) {
+  const el = document.getElementById(id);
+  const formatted = (prefix || '') + val.toLocaleString();
+  el.style.transform = 'scale(1.15)';
+  el.style.transition = 'transform 0.2s';
+  el.textContent = formatted;
+  setTimeout(() => { el.style.transform = 'scale(1)'; }, 200);
+}
+
+calcEarnings();
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
